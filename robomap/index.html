@@ -135,7 +135,7 @@ button,.it,summary,#steps tr{touch-action:manipulation;-webkit-tap-highlight-col
 <label>Unit <select id="unit"><option>cm</option><option>mm</option><option>in</option></select></label>
 <div class="row"><button type="button" id="dok" class="on">OK</button><button type="button" id="dskip">Skip (use pixels)</button></div></div></div>
 <div id="side">
-<h1><a href="../index.html" title="JAM-ecosystem" style="display:inherit;align-items:center;gap:inherit;color:inherit;text-decoration:none"><svg class="logo"><use href="#logo"/></svg>JAM-robomap</a></h1>
+<h1><a href="../" title="JAM-ecosystem" style="display:inherit;align-items:center;gap:inherit;color:inherit;text-decoration:none"><svg class="logo"><use href="#logo"/></svg>JAM-robomap</a></h1>
 <details open><summary>Map</summary>
 <div class="row"><button class="ic" id="load" title="Load map (image or PDF)"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></button><button class="ic" id="setsize" title="Edit map size"><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg></button><button class="ic" id="gridBtn" title="Grid"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></button><span id="scaleTxt" class="hint">No size set</span><input id="file" type="file" accept="image/*,application/pdf,.pdf" hidden></div>
 <div class="row" id="pgrow" hidden>Page <button id="pp">◀</button><span id="pg"></span><button id="pn">▶</button></div>
@@ -967,6 +967,7 @@ $('plSeek').oninput=e=>{plStop();pl.t=e.target.value/1000*pl.T;plUi();draw()};
 $('plNext').onclick=()=>{const b=pl.bd.find(x=>x>pl.t+.02);pl.t=b===undefined?pl.T:b;plUi();draw()};
 $('plPrev').onclick=()=>{const b=[...pl.bd].reverse().find(x=>x<pl.t-.02);pl.t=b===undefined?0:b;plUi();draw()};
 $('plSpd').onclick=()=>{const S=[.5,1,2,4];pl.speed=S[(S.indexOf(pl.speed)+1)%4];$('plSpd').textContent=pl.speed+'×'};
+if(location.protocol==='file:'){const h=document.querySelector('a[title="JAM-ecosystem"]');if(h)h.href='../index.html'}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
 
 /* ---- grid overlay: click the button to cycle sizes ---- */

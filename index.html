@@ -51,7 +51,7 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 <main>
  <div class="lead"><h1>Hello!</h1><p>What are we tinkering with today? Pick an app to start.</p></div>
  <div class="grid" id="grid">
-  <a class="app" data-name="JAM-robomap" href="robomap/index.html" tabindex="0">
+  <a class="app" data-name="JAM-robomap" href="robomap/" tabindex="0">
    <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M7.8 16.2L11.5 11.5l2.5 2.5 2.2-4.2"/></svg></div>
    <div><h3>JAM-robomap</h3><p>Plan robot paths on the field. Place points, draw arcs, check collisions.</p></div>
    <div class="foot"><span class="tag">paths</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
@@ -80,6 +80,8 @@ document.querySelectorAll('.app[data-name]:not([href])').forEach(a=>{
  a.addEventListener('click',e=>{e.preventDefault();open()});
  a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 });
+// clean URLs on the web (/robomap/); direct file:// opening needs the explicit index.html
+if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach(x=>x.href+='index.html');
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
