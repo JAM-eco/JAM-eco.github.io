@@ -1,7 +1,7 @@
 // JAM-ecosystem: ONE service worker for the menu and every app inside it.
 // It lives at the site root, so its scope covers ./ and ./robomap/ (and future apps).
 // Bump VERSION on every release to force everyone to refresh.
-const VERSION='v2',CACHE='jam-ecosystem-'+VERSION;
+const VERSION='v3',CACHE='jam-ecosystem-'+VERSION;
 // Add each new app's files here (e.g. './spike32/', './spike32/index.html', ...).
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
  './robomap/','./robomap/index.html','./robomap/manifest.webmanifest','./robomap/icon-192.png','./robomap/icon-512.png'];
